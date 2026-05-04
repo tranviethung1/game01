@@ -32,11 +32,6 @@
         {{-- Filters --}}
         <div class="card mb-2">
             <form method="GET" style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end;">
-                <div style="flex:1;min-width:200px;">
-                    <label class="form-label">🎮 Filter by UID</label>
-                    <input type="text" name="uid" class="form-control"
-                           placeholder="Game UID..." value="{{ request('uid') }}">
-                </div>
                 <div style="min-width:160px;">
                     <label class="form-label">📊 Status</label>
                     <select name="status" class="form-control">
@@ -48,7 +43,7 @@
                     </select>
                 </div>
                 <button type="submit" class="btn btn-primary">🔍 Filter</button>
-                @if(request()->hasAny(['uid','status']))
+                @if(request()->filled('status'))
                 <a href="{{ route('transactions') }}" class="btn btn-outline">✕ Clear</a>
                 @endif
             </form>

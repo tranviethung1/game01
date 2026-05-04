@@ -307,6 +307,14 @@
     <div class="navbar-nav">
         <a href="{{ route('home') }}"         class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">🏠 Home</a>
         <a href="{{ route('transactions') }}" class="nav-link {{ request()->routeIs('transactions') ? 'active' : '' }}">📋 Transactions</a>
+        @auth
+        <span style="color:var(--text-muted);font-size:.85rem;padding:.45rem .5rem;">|</span>
+        <span style="color:var(--cyan);font-size:.88rem;font-weight:600;padding:.45rem .25rem;">{{ Auth::user()->name }}</span>
+        <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+            @csrf
+            <button type="submit" class="nav-link" style="background:none;border:none;cursor:pointer;color:var(--red);font-family:inherit;font-size:.88rem;">Logout</button>
+        </form>
+        @endauth
     </div>
 </nav>
 

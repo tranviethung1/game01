@@ -27,28 +27,13 @@
             Every dollar makes a difference! 🎮
         </p>
 
-        {{-- Stats Row --}}
-        <div class="grid grid-3" style="max-width:700px;margin:0 auto 3rem;">
-            <div class="stat-card">
-                <div class="stat-value">${{ number_format($totalRaised, 0) }}</div>
-                <div class="stat-label">Total Raised</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value">{{ $topDonors->count() }}</div>
-                <div class="stat-label">Top Donors</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value">{{ $recentDonations->count() }}</div>
-                <div class="stat-label">Recent Donations</div>
-            </div>
-        </div>
     </div>
 </section>
 
 {{-- ── MAIN CONTENT ── --}}
 <section class="section" style="padding-top:0;">
     <div class="container">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+        <div style="max-width:560px;margin:0 auto;">
 
             {{-- ── DONATE FORM ── --}}
             <div class="card card-glow">
@@ -64,7 +49,9 @@
                     <input type="text" id="uid" class="form-control"
                            placeholder="e.g. 1234444"
                            maxlength="50"
-                           value="{{ request('uid') }}">
+                           value="{{ Auth::id() }}"
+                           readonly
+                           style="opacity:.7;cursor:not-allowed;">
                     <div class="form-error" id="uid-error"></div>
                 </div>
 
@@ -161,72 +148,6 @@
                         <a href="{{ route('terms') }}" style="color:var(--purple-lt);text-decoration:underline;">Terms of Service</a> and
                         <a href="{{ route('refund-policy') }}" style="color:var(--purple-lt);text-decoration:underline;">Refund Policy</a>.
                     </p>
-                </div>
-            </div>
-
-            {{-- ── TOP DONORS ── --}}
-            <div>
-                <div class="card mb-2">
-                    <h2 style="font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">
-                        🏆 Top Donors
-                    </h2>
-
-                    @forelse($topDonors as $i => $donor)
-                    <a href="{{ route('profile.show', $donor->uid) }}"
-                       style="display:flex;align-items:center;gap:1rem;padding:.8rem 0;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.04);">
-                        <span style="font-size:1.3rem;min-width:28px;text-align:center;font-family:'Orbitron',monospace;font-weight:700;"
-                              class="{{ $i === 0 ? 'medal-1' : ($i === 1 ? 'medal-2' : ($i === 2 ? 'medal-3' : 'text-muted')) }}">
-                            {{ $i < 3 ? ['🥇','🥈','🥉'][$i] : '#' . ($i+1) }}
-                        </span>
-                        <img src="{{ $donor->avatar }}" alt="{{ $donor->display_name }}"
-                             style="width:38px;height:38px;border-radius:50%;border:2px solid var(--border);">
-                        <div style="flex:1;min-width:0;">
-                            <div style="font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                                {{ $donor->display_name }}
-                            </div>
-                            <div class="text-muted text-sm">UID: {{ $donor->uid }}</div>
-                        </div>
-                        <div style="font-family:'Orbitron',monospace;font-size:.95rem;font-weight:700;color:var(--gold);white-space:nowrap;">
-                            ${{ number_format($donor->total_donated, 0) }}
-                        </div>
-                    </a>
-                    @empty
-                    <div class="text-center text-muted py-2">
-                        <p style="font-size:2rem;">🎮</p>
-                        <p>Be the first to donate!</p>
-                    </div>
-                    @endforelse
-                </div>
-
-                {{-- Recent Activity --}}
-                <div class="card">
-                    <h2 style="font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">
-                        ⚡ Recent Donations
-                    </h2>
-
-                    @forelse($recentDonations as $donation)
-                    <div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04);">
-                        <div>
-                            <a href="{{ route('profile.show', $donation->uid) }}"
-                               style="color:var(--purple-lt);text-decoration:none;font-weight:600;">
-                                UID: {{ $donation->uid }}
-                            </a>
-                            @if($donation->message)
-                            <div class="text-muted text-sm" style="margin-top:.1rem;">
-                                "{{ Str::limit($donation->message, 40) }}"
-                            </div>
-                            @endif
-                        </div>
-                        <div style="text-align:right;">
-                            <div style="font-weight:700;color:var(--green);">${{ number_format($donation->amount, 2) }}</div>
-                            <div class="text-muted text-sm">{{ $donation->created_at->diffForHumans() }}</div>
-                        </div>
-                    </div>
-                    @empty
-                    <p class="text-muted text-sm">No donations yet.</p>
-                    @endforelse
-
-                    <a href="{{ route('transactions') }}" class="btn btn-outline btn-full mt-2">View All Transactions →</a>
                 </div>
             </div>
 

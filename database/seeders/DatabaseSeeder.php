@@ -10,16 +10,24 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::updateOrCreate(
+            ['email' => 'hung@game01.local'],
+            [
+                'name'     => 'hung',
+                'password' => 'hung',
+                'is_admin' => false,
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@game01.local'],
+            [
+                'name'     => 'admin',
+                'password' => 'admin',
+                'is_admin' => true,
+            ]
+        );
     }
 }

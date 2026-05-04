@@ -19,19 +19,7 @@ class DonationController extends Controller
      */
     public function index()
     {
-        $topDonors = GameUser::orderByDesc('total_donated')
-            ->where('total_donated', '>', 0)
-            ->limit(10)
-            ->get();
-
-        $recentDonations = Donation::where('status', 'completed')
-            ->latest()
-            ->limit(10)
-            ->get();
-
-        $totalRaised = Donation::where('status', 'completed')->sum('amount');
-
-        return view('home', compact('topDonors', 'recentDonations', 'totalRaised'));
+        return view('home');
     }
 
     /**
@@ -146,18 +134,17 @@ class DonationController extends Controller
      */
     public function history(Request $request)
     {
-        $query = Donation::query()->latest();
+        $uid = (string) $request->user()->id;
 
-        if ($request->filled('uid')) {
-            $query->where('uid', $request->uid);
-        }
+        $query = Donation::where('uid', $uid)->latest();
+
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        $donations    = $query->paginate(20)->withQueryString();
-        $totalRaised  = Donation::where('status', 'completed')->sum('amount');
-        $totalDonors  = Donation::where('status', 'completed')->distinct('uid')->count('uid');
+        $donations   = $query->paginate(20)->withQueryString();
+        $totalRaised = Donation::where('uid', $uid)->where('status', 'completed')->sum('amount');
+        $totalDonors = 1;
 
         return view('transactions', compact('donations', 'totalRaised', 'totalDonors'));
     }
